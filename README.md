@@ -1,86 +1,211 @@
 # Restaurant Management Database
 
-A generic academic SQL project using SQLite and a Python command-line application. All branches, people, bookings and prices are fictional. No external Python packages or database server are required. Use Python 3.10 or later with the `sqlite3` module available.
+A relational database project for managing restaurant branches, staff shifts, menus, reservations, events and food orders.
 
-## Start here (Windows)
+Built with **SQLite** and a **Python command-line application**, the project demonstrates database design, normalization to third normal form (3NF), SQL reporting, integrity constraints and automated testing.
 
-Extract the ZIP, open the `Restaurant_Management_Project` folder, type `cmd` in File Explorer's address bar and press Enter. Run:
+All names, bookings and prices are fictional.
 
-```bat
+## Features
+
+- **Restaurant branches and tables:** branch-specific table numbers and seating capacity.
+- **Staff and shifts:** multiple duties per employee, shift schedules and working-hour reports.
+- **Menu management:** categorized products, prices and availability.
+- **Reservations and events:** capacity checks and prevention of overlapping bookings.
+- **Order entry:** transactional insertion of orders and their items.
+- **Historical prices:** order lines retain their selling price when menu prices change.
+- **Reporting:** daily and monthly paid sales, employee order counts and popular menu items.
+
+The database contains **13 tables**, **11 reporting queries**, an `OrderSummary` view and validation triggers.
+
+## Database design
+
+![Restaurant database entity–relationship diagram](diagrams/ER_Full.png)
+
+**PK** identifies a primary key; **FK** identifies a foreign key. Tables such as `OrderItem` and `EmployeeRole` use composite primary keys to resolve many-to-many relationships.
+
+The database design separates branch, employee, category and booking details into their own relations. The report explains the functional dependencies and normalization process.
+
+[View the complete ER diagram as a PDF](diagrams/ER_Full.pdf)
+
+## Quick start
+
+### Requirements
+
+- Python 3.10 or later with the `sqlite3` module available.
+- Git, if cloning the repository.
+
+No external Python packages or database server are required.
+
+### Clone and run
+
+```bash
+git clone https://github.com/tsifopanopoulouelisavet/restaurant-management-database.git
+cd restaurant-management-database
 python app.py sales --date 2026-11-20
 ```
 
-If Windows uses the Python launcher, replace `python` with `py` in every command. On macOS/Linux, use `python3` if needed. No installation commands are needed beyond a suitable Python installation.
+On Windows, use `py` if that is your Python launcher. On macOS or Linux, use `python3` if needed.
 
-The included `restaurant.db` is already populated. Read `Restaurant_Management_Report.docx` or its PDF for the design, normalization, SQL and verified results.
+The included `restaurant.db` is already populated.
 
-## Files
+### Example results
 
-| File | Purpose |
-|---|---|
-| `restaurant.db` | Ready-to-open SQLite database |
-| `sql/01_schema.sql` | Complete DDL: 13 tables, indexes, validation triggers and a view |
-| `sql/02_seed.sql` | All fictional INSERT data, 1–50 rows per table |
-| `sql/03_queries.sql` | Eleven numbered reporting queries |
-| `app.py` | Parameterized queries, availability, reservations and transactional order entry |
-| `build_database.py` | Builds a new database without overwriting an existing file |
-| `test_project.py` | Behaviour and integrity tests on temporary databases |
-| `capture_evidence.py` | Reproduces CSV query results, CLI output and test log |
-| `diagrams/` | ER diagrams in PNG/PDF and editable Graphviz source |
-| `evidence/` | Actual captured output from the delivered seed data |
-| `WALKTHROUGH_EL.md` | Short Greek explanation and demonstration steps |
+For 20 November 2026, the sales command returns:
 
-## Read-only application commands
+| Branch | Paid orders | Revenue |
+|---|---:|---:|
+| Central Branch | 13 | €472.45 |
+| Harbour Branch | 6 | €224.75 |
 
-```bat
+Only orders marked `paid` contribute to revenue. Fixed demonstration dates keep the results reproducible.
+
+## Application commands
+
+Run each command separately.
+
+### Display the available menu
+
+```bash
 python app.py menu
+```
+
+### Show daily paid sales
+
+```bash
 python app.py sales --date 2026-11-20
+```
+
+### Show staff shifts
+
+```bash
 python app.py shifts --date 2026-11-20
+```
+
+### Find an available table
+
+```bash
 python app.py availability --branch 1 --start "2026-11-20 18:00:00" --end "2026-11-20 20:00:00" --party 4
 ```
 
-Dates are fixed deliberately so the demo remains reproducible. Availability returns table 4, even though it has a cancelled booking.
+This example returns table 4. Its cancelled reservation does not block availability.
 
-## Rebuild and test
+The application runs in a terminal and returns structured JSON output.
 
-```bat
+## Rebuild the database
+
+Create a separate database from the schema and seed scripts:
+
+```bash
 python build_database.py --db restaurant_fresh.db
-python -m unittest -v test_project
 ```
 
-The builder refuses to overwrite an existing file. Choose another filename when repeating it. Tests create and remove temporary databases; they do not change `restaurant.db`.
+The builder refuses to overwrite an existing file. Choose another filename when repeating this step.
 
-## Write demonstration on a separate database
+The seed data contains between 1 and 50 records per table, including:
 
-Create `restaurant_fresh.db` as above first. These commands change that copy:
+- 50 menu items.
+- 25 orders.
+- 50 order lines.
+- Confirmed, completed and cancelled reservations.
+- Paid, open and cancelled orders.
 
-```bat
+## Try order and reservation entry
+
+Create `restaurant_fresh.db` using the command above first. The following commands modify that separate database.
+
+### Add an order
+
+```bash
 python app.py --db restaurant_fresh.db add-order --table 1 --shift 1 --at "2026-11-20 12:30:00" --item 11:2 --item 41:2
+```
+
+The application copies the current menu prices into the order lines. If an item is invalid or unavailable, the entire order is rolled back.
+
+New orders start as `open` and are excluded from paid-sales reports.
+
+### Add a reservation
+
+```bash
 python app.py --db restaurant_fresh.db reserve --customer 1 --table 4 --start "2026-11-20 18:00:00" --end "2026-11-20 20:00:00" --party 4
 ```
 
-Repeat the reservation command to demonstrate rejection of an overlapping booking. New orders are `open` and do not contribute to paid revenue. Payment status can be updated using SQL on the demonstration copy; there is no payment-processing integration.
+Repeating this reservation command demonstrates rejection of an overlapping booking.
 
-## Open with a database GUI
+## Tests and verification
 
-In DB Browser for SQLite (if installed), choose **Open Database** and select `restaurant.db`. In **Execute SQL**, run `PRAGMA foreign_keys = ON;` before making changes on each connection. **Browse Data** shows each table. Run individual statements from `sql/03_queries.sql` to inspect their result grids. To recreate manually, open a new empty database and run `01_schema.sql` followed by `02_seed.sql` in that order.
+Run the automated tests:
 
-Do not run schema or seed scripts on the already populated database. `CREATE DATABASE` and `USE` are intentionally absent because this is SQLite SQL.
+```bash
+python -m unittest -v test_project
+```
 
-## Scope and access control
+The suite contains **20 tests**, covering:
 
-The application opens reporting connections in read-only mode, enables foreign keys on every connection, and binds user inputs through SQL parameters. It does **not** implement authenticated users or production role authorization. StaffRole represents job duties, not login permissions. SQLite does not support SQL `CREATE USER`, `GRANT` or `REVOKE`; the report describes filesystem access and a proposed production permission model honestly.
+- Database integrity, foreign keys and seed-data counts.
+- Employee duty assignments and overlapping shifts.
+- Reservation overlaps, capacity and cancellation handling.
+- Orders placed outside a shift or at the wrong branch.
+- Invalid quantities, monetary values and duplicate order lines.
+- Transaction rollback and historical price preservation.
+- Revenue reconciliation and reporting-query execution.
+- Read-only connections and protection against database overwrites.
 
-The project models single-table reservations and one branch assignment per employee. Large events use one sufficiently large table. Menu prices are shared across branches. Times are local restaurant time in `YYYY-MM-DD HH:MM:SS` format, without timezone/DST conversion. Revenue is the sum of recorded paid order lines, not a tax, discount, refund or accounting system. No inventory, payroll, web interface or kitchen workflow is claimed.
+Tests use temporary databases and leave `restaurant.db` unchanged.
 
-## Reproduce evidence
+Captured query results, application output and verification logs are available in [`evidence/`](evidence/).
 
-```bat
+To regenerate the evidence from the supplied database:
+
+```bash
 python capture_evidence.py
 ```
 
-This refreshes evidence files from `restaurant.db` and runs tests. The submitted seed database must remain unchanged to reproduce the supplied numerical results.
+## Explore the SQL
 
-## Submission
+The reporting queries demonstrate joins, aggregate functions, subqueries, `GROUP BY`, `HAVING` and `NOT EXISTS`.
 
-Submit the report plus the ZIP if the course accepts a project archive. Keep the SQL, database and application together. The package covers the supplied template's design, implementation, data, SQL queries/view and application sections. The course's current upload format and any separate DBMS requirement were not provided.
+| File | Contents |
+|---|---|
+| [`sql/01_schema.sql`](sql/01_schema.sql) | Tables, keys, constraints, indexes, triggers and view |
+| [`sql/02_seed.sql`](sql/02_seed.sql) | Complete fictional demonstration data |
+| [`sql/03_queries.sql`](sql/03_queries.sql) | Eleven reporting queries |
+
+To inspect the database visually, open `restaurant.db` in **DB Browser for SQLite**, if installed. Use **Browse Data** for tables and **Execute SQL** for queries.
+
+Enable foreign-key enforcement on each connection before making changes:
+
+```sql
+PRAGMA foreign_keys = ON;
+```
+
+Run the schema and seed scripts only on a new, empty database.
+
+## Project files
+
+| File or directory | Purpose |
+|---|---|
+| [`app.py`](app.py) | Python CLI with parameterized queries and transactional writes |
+| [`build_database.py`](build_database.py) | Reproducible database creation |
+| [`test_project.py`](test_project.py) | Automated behaviour and integrity tests |
+| [`capture_evidence.py`](capture_evidence.py) | Query-result and test-evidence capture |
+| [`restaurant.db`](restaurant.db) | Populated SQLite demonstration database |
+| [`diagrams/`](diagrams/) | ER diagrams in PNG, PDF and editable Graphviz format |
+| [`evidence/`](evidence/) | Executed query results and verification logs |
+| [`Restaurant_Management_Report.pdf`](Restaurant_Management_Report.pdf) | Full design and implementation report |
+| [`Restaurant_Management_Report.docx`](Restaurant_Management_Report.docx) | Editable report |
+| [`WALKTHROUGH_EL.md`](WALKTHROUGH_EL.md) | Greek explanation and demonstration guide |
+
+## Scope and implementation choices
+
+- Monetary values are stored as integer euro cents.
+- Reservations use half-open time intervals: consecutive bookings may meet at an endpoint.
+- Each reservation covers one table, and each employee belongs to one branch.
+- Menu prices are shared across branches.
+- Timestamps represent local restaurant time without timezone conversion.
+- Reporting commands open read-only connections; write commands use transactions.
+- Foreign-key enforcement is enabled on every application connection.
+
+Staff roles represent job duties. The application does not implement authenticated user accounts or production role authorization. SQLite access is controlled through filesystem permissions rather than SQL `GRANT` and `REVOKE`.
+
+Payment processing, tax and refund accounting, payroll, inventory and a graphical interface are outside the project scope.
