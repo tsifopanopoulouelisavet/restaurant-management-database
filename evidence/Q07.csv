@@ -1,0 +1,11 @@
+EmployeeName,RoleName,StartAt,EndAt,Hours
+Leo Example,Cleaner,2026-11-20 08:00:00,2026-11-20 12:00:00,4.0
+Anna Example,Waiter,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Mikko Example,Cook,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Sara Example,Waiter,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Emma Example,Manager,2026-11-20 10:00:00,2026-11-20 18:00:00,8.0
+Noah Example,Waiter,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Ella Example,Cook,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Oliver Example,Manager,2026-11-20 10:00:00,2026-11-20 22:00:00,12.0
+Anna Example,Waiter,2026-11-21 10:00:00,2026-11-21 22:00:00,12.0
+Noah Example,Waiter,2026-11-21 10:00:00,2026-11-21 22:00:00,12.0

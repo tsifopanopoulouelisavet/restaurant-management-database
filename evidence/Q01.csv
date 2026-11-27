@@ -1,0 +1,50 @@
+ItemID,ItemName,CategoryName,PriceEUR
+1,Tomato soup,Starters,6.0
+2,Garden salad,Starters,6.35
+3,Garlic bread,Starters,6.7
+4,Mushroom soup,Starters,7.05
+5,Bruschetta,Starters,7.4
+6,Hummus plate,Starters,7.75
+7,Vegetable skewers,Starters,8.1
+8,Onion rings,Starters,8.45
+9,Prawn starter,Starters,8.8
+10,Beetroot salad,Starters,9.15
+11,Classic burger,Main courses,14.0
+12,Vegetable burger,Main courses,14.35
+13,Grilled chicken,Main courses,14.7
+14,Salmon fillet,Main courses,15.05
+15,Mushroom pasta,Main courses,15.4
+16,Tomato pasta,Main courses,15.75
+17,Roasted vegetables,Main courses,16.1
+18,Chicken wings,Main courses,16.45
+19,Lentil curry,Main courses,16.8
+20,Steak plate,Main courses,17.15
+21,Fries,Side dishes,3.5
+22,Sweet potato fries,Side dishes,3.85
+23,Side salad,Side dishes,4.2
+24,Roasted potatoes,Side dishes,4.55
+25,Steamed rice,Side dishes,4.9
+26,Grilled corn,Side dishes,5.25
+27,Coleslaw,Side dishes,5.6
+28,Green beans,Side dishes,5.95
+29,Mashed potatoes,Side dishes,6.3
+30,Bread basket,Side dishes,6.65
+31,Chocolate cake,Desserts,6.5
+32,Berry cheesecake,Desserts,6.85
+33,Vanilla ice cream,Desserts,7.2
+34,Apple pie,Desserts,7.55
+35,Fruit salad,Desserts,7.9
+36,Chocolate mousse,Desserts,8.25
+37,Berry sorbet,Desserts,8.6
+38,Pancakes,Desserts,8.95
+39,Cinnamon pudding,Desserts,9.3
+40,Lemon tart,Desserts,9.65
+41,Still water,Drinks,2.5
+42,Sparkling water,Drinks,2.85
+43,Cola,Drinks,3.2
+44,Orange juice,Drinks,3.55
+45,Apple juice,Drinks,3.9
+46,Coffee,Drinks,4.25
+47,Tea,Drinks,4.6
+48,Lemonade,Drinks,4.95
+49,Iced tea,Drinks,5.3

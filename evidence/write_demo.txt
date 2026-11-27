@@ -1,0 +1,11 @@
+python build_database.py --db demo.db
+Created demo.db
+
+python app.py --db demo.db add-order --table 1 --shift 1 --at 2026-11-20 12:30:00 --item 11:2 --item 41:2
+{"OrderID": 26}
+
+python app.py --db demo.db reserve --customer 1 --table 4 --start 2026-11-20 18:00:00 --end 2026-11-20 20:00:00 --party 4
+{"ReservationID": 9}
+
+Repeat identical reservation (expected rejection):
+Error: Overlapping reservation

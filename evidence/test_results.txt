@@ -1,0 +1,25 @@
+test_adjacent_reservations (test_project.DatabaseTests.test_adjacent_reservations) ... ok
+test_all_queries (test_project.DatabaseTests.test_all_queries) ... ok
+test_cancelled_reservation_and_availability (test_project.DatabaseTests.test_cancelled_reservation_and_availability) ... ok
+test_duplicate_order_item (test_project.DatabaseTests.test_duplicate_order_item) ... ok
+test_foreign_key (test_project.DatabaseTests.test_foreign_key) ... ok
+test_input_time_validation (test_project.DatabaseTests.test_input_time_validation) ... ok
+test_integrity (test_project.DatabaseTests.test_integrity) ... ok
+test_order_shift_and_branch (test_project.DatabaseTests.test_order_shift_and_branch) ... ok
+test_order_transaction_rollback (test_project.DatabaseTests.test_order_transaction_rollback) ... ok
+test_paid_revenue_independently (test_project.DatabaseTests.test_paid_revenue_independently) ... ok
+test_parent_updates (test_project.DatabaseTests.test_parent_updates) ... ok
+test_price_history_and_new_order (test_project.DatabaseTests.test_price_history_and_new_order) ... ok
+test_quantity_and_integer_money (test_project.DatabaseTests.test_quantity_and_integer_money) ... ok
+test_readonly_connection (test_project.DatabaseTests.test_readonly_connection) ... ok
+test_rebuild_does_not_overwrite (test_project.DatabaseTests.test_rebuild_does_not_overwrite) ... ok
+test_reservation_capacity (test_project.DatabaseTests.test_reservation_capacity) ... ok
+test_reservation_overlap_insert_and_update (test_project.DatabaseTests.test_reservation_overlap_insert_and_update) ... ok
+test_role_assignment (test_project.DatabaseTests.test_role_assignment) ... ok
+test_shift_overlap_insert_and_update (test_project.DatabaseTests.test_shift_overlap_insert_and_update) ... ok
+test_unavailable_and_duplicate_items (test_project.DatabaseTests.test_unavailable_and_duplicate_items) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.071s
+
+OK

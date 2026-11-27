@@ -1,0 +1,916 @@
+[
+  {
+    "query": "Q01",
+    "columns": [
+      "ItemID",
+      "ItemName",
+      "CategoryName",
+      "PriceEUR"
+    ],
+    "rows": [
+      [
+        1,
+        "Tomato soup",
+        "Starters",
+        6.0
+      ],
+      [
+        2,
+        "Garden salad",
+        "Starters",
+        6.35
+      ],
+      [
+        3,
+        "Garlic bread",
+        "Starters",
+        6.7
+      ],
+      [
+        4,
+        "Mushroom soup",
+        "Starters",
+        7.05
+      ],
+      [
+        5,
+        "Bruschetta",
+        "Starters",
+        7.4
+      ],
+      [
+        6,
+        "Hummus plate",
+        "Starters",
+        7.75
+      ],
+      [
+        7,
+        "Vegetable skewers",
+        "Starters",
+        8.1
+      ],
+      [
+        8,
+        "Onion rings",
+        "Starters",
+        8.45
+      ],
+      [
+        9,
+        "Prawn starter",
+        "Starters",
+        8.8
+      ],
+      [
+        10,
+        "Beetroot salad",
+        "Starters",
+        9.15
+      ],
+      [
+        11,
+        "Classic burger",
+        "Main courses",
+        14.0
+      ],
+      [
+        12,
+        "Vegetable burger",
+        "Main courses",
+        14.35
+      ],
+      [
+        13,
+        "Grilled chicken",
+        "Main courses",
+        14.7
+      ],
+      [
+        14,
+        "Salmon fillet",
+        "Main courses",
+        15.05
+      ],
+      [
+        15,
+        "Mushroom pasta",
+        "Main courses",
+        15.4
+      ],
+      [
+        16,
+        "Tomato pasta",
+        "Main courses",
+        15.75
+      ],
+      [
+        17,
+        "Roasted vegetables",
+        "Main courses",
+        16.1
+      ],
+      [
+        18,
+        "Chicken wings",
+        "Main courses",
+        16.45
+      ],
+      [
+        19,
+        "Lentil curry",
+        "Main courses",
+        16.8
+      ],
+      [
+        20,
+        "Steak plate",
+        "Main courses",
+        17.15
+      ],
+      [
+        21,
+        "Fries",
+        "Side dishes",
+        3.5
+      ],
+      [
+        22,
+        "Sweet potato fries",
+        "Side dishes",
+        3.85
+      ],
+      [
+        23,
+        "Side salad",
+        "Side dishes",
+        4.2
+      ],
+      [
+        24,
+        "Roasted potatoes",
+        "Side dishes",
+        4.55
+      ],
+      [
+        25,
+        "Steamed rice",
+        "Side dishes",
+        4.9
+      ],
+      [
+        26,
+        "Grilled corn",
+        "Side dishes",
+        5.25
+      ],
+      [
+        27,
+        "Coleslaw",
+        "Side dishes",
+        5.6
+      ],
+      [
+        28,
+        "Green beans",
+        "Side dishes",
+        5.95
+      ],
+      [
+        29,
+        "Mashed potatoes",
+        "Side dishes",
+        6.3
+      ],
+      [
+        30,
+        "Bread basket",
+        "Side dishes",
+        6.65
+      ],
+      [
+        31,
+        "Chocolate cake",
+        "Desserts",
+        6.5
+      ],
+      [
+        32,
+        "Berry cheesecake",
+        "Desserts",
+        6.85
+      ],
+      [
+        33,
+        "Vanilla ice cream",
+        "Desserts",
+        7.2
+      ],
+      [
+        34,
+        "Apple pie",
+        "Desserts",
+        7.55
+      ],
+      [
+        35,
+        "Fruit salad",
+        "Desserts",
+        7.9
+      ],
+      [
+        36,
+        "Chocolate mousse",
+        "Desserts",
+        8.25
+      ],
+      [
+        37,
+        "Berry sorbet",
+        "Desserts",
+        8.6
+      ],
+      [
+        38,
+        "Pancakes",
+        "Desserts",
+        8.95
+      ],
+      [
+        39,
+        "Cinnamon pudding",
+        "Desserts",
+        9.3
+      ],
+      [
+        40,
+        "Lemon tart",
+        "Desserts",
+        9.65
+      ],
+      [
+        41,
+        "Still water",
+        "Drinks",
+        2.5
+      ],
+      [
+        42,
+        "Sparkling water",
+        "Drinks",
+        2.85
+      ],
+      [
+        43,
+        "Cola",
+        "Drinks",
+        3.2
+      ],
+      [
+        44,
+        "Orange juice",
+        "Drinks",
+        3.55
+      ],
+      [
+        45,
+        "Apple juice",
+        "Drinks",
+        3.9
+      ],
+      [
+        46,
+        "Coffee",
+        "Drinks",
+        4.25
+      ],
+      [
+        47,
+        "Tea",
+        "Drinks",
+        4.6
+      ],
+      [
+        48,
+        "Lemonade",
+        "Drinks",
+        4.95
+      ],
+      [
+        49,
+        "Iced tea",
+        "Drinks",
+        5.3
+      ]
+    ]
+  },
+  {
+    "query": "Q02",
+    "columns": [
+      "RestaurantName",
+      "PaidOrders",
+      "RevenueEUR"
+    ],
+    "rows": [
+      [
+        "Central Branch",
+        13,
+        472.45
+      ],
+      [
+        "Harbour Branch",
+        6,
+        224.75
+      ]
+    ]
+  },
+  {
+    "query": "Q03",
+    "columns": [
+      "Month",
+      "RestaurantName",
+      "RevenueEUR"
+    ],
+    "rows": [
+      [
+        "2026-11",
+        "Central Branch",
+        544.75
+      ],
+      [
+        "2026-11",
+        "Harbour Branch",
+        276.3
+      ]
+    ]
+  },
+  {
+    "query": "Q04",
+    "columns": [
+      "EmployeeID",
+      "EmployeeName",
+      "PaidOrders"
+    ],
+    "rows": [
+      [
+        1,
+        "Anna Example",
+        9
+      ],
+      [
+        6,
+        "Noah Example",
+        8
+      ],
+      [
+        3,
+        "Sara Example",
+        6
+      ],
+      [
+        2,
+        "Mikko Example",
+        0
+      ],
+      [
+        4,
+        "Leo Example",
+        0
+      ],
+      [
+        5,
+        "Emma Example",
+        0
+      ],
+      [
+        7,
+        "Ella Example",
+        0
+      ],
+      [
+        8,
+        "Oliver Example",
+        0
+      ]
+    ]
+  },
+  {
+    "query": "Q05",
+    "columns": [
+      "ItemName",
+      "PriceEUR"
+    ],
+    "rows": [
+      [
+        "Steak plate",
+        17.15
+      ],
+      [
+        "Lentil curry",
+        16.8
+      ],
+      [
+        "Chicken wings",
+        16.45
+      ],
+      [
+        "Roasted vegetables",
+        16.1
+      ],
+      [
+        "Tomato pasta",
+        15.75
+      ],
+      [
+        "Mushroom pasta",
+        15.4
+      ],
+      [
+        "Salmon fillet",
+        15.05
+      ],
+      [
+        "Grilled chicken",
+        14.7
+      ],
+      [
+        "Vegetable burger",
+        14.35
+      ],
+      [
+        "Classic burger",
+        14.0
+      ],
+      [
+        "Lemon tart",
+        9.65
+      ],
+      [
+        "Cinnamon pudding",
+        9.3
+      ],
+      [
+        "Beetroot salad",
+        9.15
+      ],
+      [
+        "Pancakes",
+        8.95
+      ],
+      [
+        "Prawn starter",
+        8.8
+      ],
+      [
+        "Berry sorbet",
+        8.6
+      ],
+      [
+        "Onion rings",
+        8.45
+      ],
+      [
+        "Chocolate mousse",
+        8.25
+      ],
+      [
+        "Vegetable skewers",
+        8.1
+      ]
+    ]
+  },
+  {
+    "query": "Q06",
+    "columns": [
+      "CategoryName",
+      "AveragePriceEUR"
+    ],
+    "rows": [
+      [
+        "Main courses",
+        15.57
+      ]
+    ]
+  },
+  {
+    "query": "Q07",
+    "columns": [
+      "EmployeeName",
+      "RoleName",
+      "StartAt",
+      "EndAt",
+      "Hours"
+    ],
+    "rows": [
+      [
+        "Leo Example",
+        "Cleaner",
+        "2026-11-20 08:00:00",
+        "2026-11-20 12:00:00",
+        4.0
+      ],
+      [
+        "Anna Example",
+        "Waiter",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Mikko Example",
+        "Cook",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Sara Example",
+        "Waiter",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Emma Example",
+        "Manager",
+        "2026-11-20 10:00:00",
+        "2026-11-20 18:00:00",
+        8.0
+      ],
+      [
+        "Noah Example",
+        "Waiter",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Ella Example",
+        "Cook",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Oliver Example",
+        "Manager",
+        "2026-11-20 10:00:00",
+        "2026-11-20 22:00:00",
+        12.0
+      ],
+      [
+        "Anna Example",
+        "Waiter",
+        "2026-11-21 10:00:00",
+        "2026-11-21 22:00:00",
+        12.0
+      ],
+      [
+        "Noah Example",
+        "Waiter",
+        "2026-11-21 10:00:00",
+        "2026-11-21 22:00:00",
+        12.0
+      ]
+    ]
+  },
+  {
+    "query": "Q08",
+    "columns": [
+      "TableID",
+      "TableNumber",
+      "Seats"
+    ],
+    "rows": [
+      [
+        4,
+        4,
+        6
+      ]
+    ]
+  },
+  {
+    "query": "Q09",
+    "columns": [
+      "ItemName",
+      "UnitsSold",
+      "RevenueEUR"
+    ],
+    "rows": [
+      [
+        "Classic burger",
+        6,
+        84.0
+      ],
+      [
+        "Vegetable burger",
+        6,
+        86.1
+      ],
+      [
+        "Grilled chicken",
+        6,
+        88.2
+      ],
+      [
+        "Salmon fillet",
+        6,
+        90.3
+      ],
+      [
+        "Roasted vegetables",
+        5,
+        80.5
+      ],
+      [
+        "Steak plate",
+        5,
+        85.75
+      ],
+      [
+        "Still water",
+        5,
+        12.5
+      ],
+      [
+        "Cola",
+        5,
+        16.0
+      ],
+      [
+        "Chicken wings",
+        4,
+        65.8
+      ],
+      [
+        "Sparkling water",
+        4,
+        11.4
+      ],
+      [
+        "Orange juice",
+        4,
+        14.2
+      ],
+      [
+        "Coffee",
+        4,
+        17.0
+      ],
+      [
+        "Tomato pasta",
+        3,
+        47.25
+      ],
+      [
+        "Lentil curry",
+        3,
+        50.4
+      ],
+      [
+        "Apple juice",
+        3,
+        11.7
+      ],
+      [
+        "Tea",
+        3,
+        13.8
+      ],
+      [
+        "Lemonade",
+        3,
+        14.85
+      ],
+      [
+        "Iced tea",
+        3,
+        15.9
+      ],
+      [
+        "Mushroom pasta",
+        1,
+        15.4
+      ]
+    ]
+  },
+  {
+    "query": "Q10",
+    "columns": [
+      "EventName",
+      "CustomerName",
+      "StartAt",
+      "EndAt",
+      "PartySize",
+      "TableNumber",
+      "Status"
+    ],
+    "rows": [
+      [
+        "Birthday dinner",
+        "Guest 03",
+        "2026-11-20 18:00:00",
+        "2026-11-20 21:00:00",
+        10,
+        5,
+        "confirmed"
+      ],
+      [
+        "Team dinner",
+        "Guest 07",
+        "2026-11-21 18:00:00",
+        "2026-11-21 21:00:00",
+        8,
+        3,
+        "confirmed"
+      ]
+    ]
+  },
+  {
+    "query": "Q11",
+    "columns": [
+      "OrderID",
+      "OrderAt",
+      "Status",
+      "EmployeeName",
+      "TotalEUR"
+    ],
+    "rows": [
+      [
+        1,
+        "2026-11-20 11:15:00",
+        "paid",
+        "Anna Example",
+        33.0
+      ],
+      [
+        2,
+        "2026-11-20 12:15:00",
+        "paid",
+        "Sara Example",
+        45.9
+      ],
+      [
+        3,
+        "2026-11-20 13:15:00",
+        "paid",
+        "Anna Example",
+        21.1
+      ],
+      [
+        4,
+        "2026-11-20 14:15:00",
+        "paid",
+        "Sara Example",
+        33.65
+      ],
+      [
+        5,
+        "2026-11-20 15:15:00",
+        "cancelled",
+        "Anna Example",
+        54.0
+      ],
+      [
+        6,
+        "2026-11-20 16:15:00",
+        "paid",
+        "Noah Example",
+        20.0
+      ],
+      [
+        7,
+        "2026-11-20 17:15:00",
+        "paid",
+        "Noah Example",
+        41.4
+      ],
+      [
+        8,
+        "2026-11-20 18:15:00",
+        "paid",
+        "Noah Example",
+        54.3
+      ],
+      [
+        9,
+        "2026-11-20 19:15:00",
+        "paid",
+        "Anna Example",
+        27.4
+      ],
+      [
+        10,
+        "2026-11-20 11:15:00",
+        "paid",
+        "Sara Example",
+        36.8
+      ],
+      [
+        11,
+        "2026-11-20 12:15:00",
+        "paid",
+        "Anna Example",
+        47.7
+      ],
+      [
+        12,
+        "2026-11-20 13:15:00",
+        "paid",
+        "Sara Example",
+        17.55
+      ],
+      [
+        13,
+        "2026-11-20 14:15:00",
+        "paid",
+        "Anna Example",
+        36.5
+      ],
+      [
+        14,
+        "2026-11-20 15:15:00",
+        "paid",
+        "Noah Example",
+        49.05
+      ],
+      [
+        15,
+        "2026-11-20 16:15:00",
+        "paid",
+        "Noah Example",
+        23.9
+      ],
+      [
+        16,
+        "2026-11-20 17:15:00",
+        "paid",
+        "Noah Example",
+        36.1
+      ],
+      [
+        17,
+        "2026-11-20 18:15:00",
+        "paid",
+        "Anna Example",
+        58.2
+      ],
+      [
+        18,
+        "2026-11-20 19:15:00",
+        "paid",
+        "Sara Example",
+        21.75
+      ],
+      [
+        19,
+        "2026-11-20 11:15:00",
+        "paid",
+        "Anna Example",
+        38.6
+      ],
+      [
+        20,
+        "2026-11-20 12:15:00",
+        "paid",
+        "Sara Example",
+        54.3
+      ],
+      [
+        21,
+        "2026-11-21 13:15:00",
+        "paid",
+        "Anna Example",
+        20.4
+      ],
+      [
+        22,
+        "2026-11-21 14:15:00",
+        "paid",
+        "Noah Example",
+        32.25
+      ],
+      [
+        23,
+        "2026-11-21 15:15:00",
+        "paid",
+        "Anna Example",
+        51.9
+      ],
+      [
+        24,
+        "2026-11-21 16:15:00",
+        "paid",
+        "Noah Example",
+        19.3
+      ],
+      [
+        25,
+        "2026-11-21 17:15:00",
+        "open",
+        "Anna Example",
+        40.0
+      ]
+    ]
+  }
+]

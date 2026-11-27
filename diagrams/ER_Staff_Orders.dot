@@ -1,0 +1,19 @@
+digraph ER {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65"];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#65768A", arrowsize=0.7];
+Restaurant [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>Restaurant</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK RestaurantID</TD></TR><TR><TD ALIGN="LEFT">RestaurantName</TD></TR><TR><TD ALIGN="LEFT">City</TD></TR><TR><TD ALIGN="LEFT">Address</TD></TR></TABLE>>];
+Employee [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>Employee</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK EmployeeID</TD></TR><TR><TD ALIGN="LEFT">EmployeeName</TD></TR><TR><TD ALIGN="LEFT">FK RestaurantID</TD></TR></TABLE>>];
+StaffRole [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>StaffRole</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK RoleID</TD></TR><TR><TD ALIGN="LEFT">RoleName</TD></TR></TABLE>>];
+EmployeeRole [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>EmployeeRole</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK FK EmployeeID</TD></TR><TR><TD ALIGN="LEFT">PK FK RoleID</TD></TR></TABLE>>];
+Shift [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>Shift</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK ShiftID</TD></TR><TR><TD ALIGN="LEFT">FK EmployeeID</TD></TR><TR><TD ALIGN="LEFT">FK RoleID</TD></TR><TR><TD ALIGN="LEFT">StartAt</TD></TR><TR><TD ALIGN="LEFT">EndAt</TD></TR></TABLE>>];
+DiningTable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>DiningTable</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK TableID</TD></TR><TR><TD ALIGN="LEFT">FK RestaurantID</TD></TR><TR><TD ALIGN="LEFT">TableNumber</TD></TR><TR><TD ALIGN="LEFT">Seats</TD></TR></TABLE>>];
+SalesOrder [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>SalesOrder</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK OrderID</TD></TR><TR><TD ALIGN="LEFT">FK TableID</TD></TR><TR><TD ALIGN="LEFT">FK ShiftID</TD></TR><TR><TD ALIGN="LEFT">OrderAt</TD></TR><TR><TD ALIGN="LEFT">Status</TD></TR></TABLE>>];
+Restaurant -> Employee [dir=both,arrowtail=tee,arrowhead=crowodot, label="RestaurantID"];
+Employee -> EmployeeRole [dir=both,arrowtail=tee,arrowhead=crowodot, label="EmployeeID"];
+StaffRole -> EmployeeRole [dir=both,arrowtail=tee,arrowhead=crowodot, label="RoleID"];
+EmployeeRole -> Shift [dir=both,arrowtail=tee,arrowhead=crowodot, label="EmployeeID + RoleID"];
+Restaurant -> DiningTable [dir=both,arrowtail=tee,arrowhead=crowodot, label="RestaurantID"];
+DiningTable -> SalesOrder [dir=both,arrowtail=tee,arrowhead=crowodot, label="TableID"];
+Shift -> SalesOrder [dir=both,arrowtail=tee,arrowhead=crowodot, label="ShiftID"];
+}

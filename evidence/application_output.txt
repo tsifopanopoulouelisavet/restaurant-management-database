@@ -1,0 +1,74 @@
+python app.py sales --date 2026-11-20
+[
+  {
+    "RestaurantName": "Central Branch",
+    "PaidOrders": 13,
+    "RevenueEUR": "472.45"
+  },
+  {
+    "RestaurantName": "Harbour Branch",
+    "PaidOrders": 6,
+    "RevenueEUR": "224.75"
+  }
+]
+
+python app.py shifts --date 2026-11-20
+[
+  {
+    "EmployeeName": "Leo Example",
+    "RoleName": "Cleaner",
+    "StartAt": "2026-11-20 08:00:00",
+    "EndAt": "2026-11-20 12:00:00"
+  },
+  {
+    "EmployeeName": "Anna Example",
+    "RoleName": "Waiter",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  },
+  {
+    "EmployeeName": "Mikko Example",
+    "RoleName": "Cook",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  },
+  {
+    "EmployeeName": "Sara Example",
+    "RoleName": "Waiter",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  },
+  {
+    "EmployeeName": "Emma Example",
+    "RoleName": "Manager",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 18:00:00"
+  },
+  {
+    "EmployeeName": "Noah Example",
+    "RoleName": "Waiter",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  },
+  {
+    "EmployeeName": "Ella Example",
+    "RoleName": "Cook",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  },
+  {
+    "EmployeeName": "Oliver Example",
+    "RoleName": "Manager",
+    "StartAt": "2026-11-20 10:00:00",
+    "EndAt": "2026-11-20 22:00:00"
+  }
+]
+
+python app.py availability --branch 1 --start "2026-11-20 18:00:00" --end "2026-11-20 20:00:00" --party 4
+[
+  {
+    "TableID": 4,
+    "TableNumber": 4,
+    "Seats": 6
+  }
+]

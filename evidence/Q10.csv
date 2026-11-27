@@ -1,0 +1,3 @@
+EventName,CustomerName,StartAt,EndAt,PartySize,TableNumber,Status
+Birthday dinner,Guest 03,2026-11-20 18:00:00,2026-11-20 21:00:00,10,5,confirmed
+Team dinner,Guest 07,2026-11-21 18:00:00,2026-11-21 21:00:00,8,3,confirmed

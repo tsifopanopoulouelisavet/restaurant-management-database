@@ -1,0 +1,20 @@
+digraph ER {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.65"];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#65768A", arrowsize=0.7];
+MenuCategory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>MenuCategory</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK CategoryID</TD></TR><TR><TD ALIGN="LEFT">CategoryName</TD></TR></TABLE>>];
+MenuItem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>MenuItem</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK ItemID</TD></TR><TR><TD ALIGN="LEFT">ItemName</TD></TR><TR><TD ALIGN="LEFT">FK CategoryID</TD></TR><TR><TD ALIGN="LEFT">PriceCents</TD></TR><TR><TD ALIGN="LEFT">IsAvailable</TD></TR></TABLE>>];
+OrderItem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>OrderItem</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK FK OrderID</TD></TR><TR><TD ALIGN="LEFT">PK FK ItemID</TD></TR><TR><TD ALIGN="LEFT">Quantity</TD></TR><TR><TD ALIGN="LEFT">UnitPriceCents</TD></TR></TABLE>>];
+SalesOrder [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>SalesOrder</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK OrderID</TD></TR><TR><TD ALIGN="LEFT">FK TableID</TD></TR><TR><TD ALIGN="LEFT">FK ShiftID</TD></TR><TR><TD ALIGN="LEFT">OrderAt</TD></TR><TR><TD ALIGN="LEFT">Status</TD></TR></TABLE>>];
+DiningTable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>DiningTable</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK TableID</TD></TR><TR><TD ALIGN="LEFT">FK RestaurantID</TD></TR><TR><TD ALIGN="LEFT">TableNumber</TD></TR><TR><TD ALIGN="LEFT">Seats</TD></TR></TABLE>>];
+Reservation [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>Reservation</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK ReservationID</TD></TR><TR><TD ALIGN="LEFT">FK CustomerID</TD></TR><TR><TD ALIGN="LEFT">FK TableID</TD></TR><TR><TD ALIGN="LEFT">StartAt</TD></TR><TR><TD ALIGN="LEFT">EndAt</TD></TR><TR><TD ALIGN="LEFT">PartySize</TD></TR><TR><TD ALIGN="LEFT">Status</TD></TR></TABLE>>];
+Customer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>Customer</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK CustomerID</TD></TR><TR><TD ALIGN="LEFT">CustomerName</TD></TR><TR><TD ALIGN="LEFT">Email</TD></TR></TABLE>>];
+SpecialEvent [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#16324F"><FONT COLOR="white"><B>SpecialEvent</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK EventID</TD></TR><TR><TD ALIGN="LEFT">FK ReservationID</TD></TR><TR><TD ALIGN="LEFT">EventName</TD></TR><TR><TD ALIGN="LEFT">Description</TD></TR></TABLE>>];
+MenuCategory -> MenuItem [dir=both,arrowtail=tee,arrowhead=crowodot, label="CategoryID"];
+Customer -> Reservation [dir=both,arrowtail=tee,arrowhead=crowodot, label="CustomerID"];
+DiningTable -> Reservation [dir=both,arrowtail=tee,arrowhead=crowodot, label="TableID"];
+Reservation -> SpecialEvent [dir=both,arrowtail=tee,arrowhead=teeodot, label="ReservationID (unique)"];
+DiningTable -> SalesOrder [dir=both,arrowtail=tee,arrowhead=crowodot, label="TableID"];
+SalesOrder -> OrderItem [dir=both,arrowtail=tee,arrowhead=crowodot, label="OrderID"];
+MenuItem -> OrderItem [dir=both,arrowtail=tee,arrowhead=crowodot, label="ItemID"];
+}

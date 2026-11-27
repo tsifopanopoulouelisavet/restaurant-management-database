@@ -1,0 +1,14 @@
+TableName,RowCount
+Customer,10
+DiningTable,8
+Employee,8
+EmployeeRole,10
+MenuCategory,5
+MenuItem,50
+OrderItem,50
+Reservation,8
+Restaurant,2
+SalesOrder,25
+Shift,10
+SpecialEvent,2
+StaffRole,4
