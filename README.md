@@ -6,6 +6,10 @@ Built with **SQLite** and a **Python command-line application**, the project dem
 
 All names, bookings and prices are fictional.
 
+## My contribution
+
+Individual coursework project covering database design, SQL implementation and reporting, a Python command-line application, testing and documentation.
+
 ## Features
 
 - **Restaurant branches and tables:** branch-specific table numbers and seating capacity.
@@ -205,7 +209,11 @@ Run the schema and seed scripts only on a new, empty database.
 - Timestamps represent local restaurant time without timezone conversion.
 - Reporting commands open read-only connections; write commands use transactions.
 - Foreign-key enforcement is enabled on every application connection.
+  
 
 Staff roles represent job duties. The application does not implement authenticated user accounts or production role authorization. SQLite access is controlled through filesystem permissions rather than SQL `GRANT` and `REVOKE`.
 
 Payment processing, tax and refund accounting, payroll, inventory and a graphical interface are outside the project scope.
+
+Developed with AI-assisted guidance and implementation support.
+
